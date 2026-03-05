@@ -13,7 +13,13 @@ export const initialStore=()=>{
         background: null,
       }
     ],
-    listacontactos: []
+    listacontactos: [],
+    ocontacto:{
+      name: "",      
+      phone: "",
+      email: "",
+      address: "" 
+    }
   }
 }
 
@@ -33,6 +39,20 @@ export default function storeReducer(store, action = {}) {
       return{
         ...store,
         listacontactos: action.payload
+      }
+
+    case 'add_contact':
+
+      return{
+        ...store,
+        listacontactos: [...store.listacontactos, action.payload]
+      }
+
+    case 'DELETE_CONTACT':
+
+      return{
+        ...store,
+        listacontactos: store.listacontactos.filter(contact => contact.id !== action.payload)
       }
 
     default:

@@ -1,4 +1,3 @@
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
 import { CardContact } from "../components/CardContact.jsx";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import { useState, useEffect } from "react";
@@ -10,7 +9,7 @@ export const Home = () => {
 
 	async function getAllContacts() {
 		try {
-			const response = await fetch("https://playground.4geeks.com/contact/agendas/Dayloc");
+			const response = await fetch("https://playground.4geeks.com/contact/agendas/mcortez");
 			const data = await response.json();
 			//setContacts(data.contacts);
 			dispatch({type:"set_contacts",payload:data.contacts})

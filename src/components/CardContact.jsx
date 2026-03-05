@@ -1,9 +1,40 @@
+import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import rigoImageUrl from "../assets/img/rigo-baby.jpg";
+
 export const CardContact = ({contacto}) => {
+
+    const { store, dispatch } = useGlobalReducer()
+
+    async function deletecontact(id) {
+        try {
+            const response = await fetch(`https://playground.4geeks.com/contact/agendas/mcortez/contacts/${id}`, {
+                method: "DELETE"
+            });
+            if (response.ok) {
+                alert("Contact deleted successfully!");
+                dispatch({ type: "DELETE_CONTACT", payload: id });
+            }              
+        } catch (error) {
+            console.error("Error deleting contact:", error);
+        }
+    }
+
     return (        
         <div className="card mb-3" style={{maxWidth: "540px"}}>
             <div className="row g-0">
                 <div className="col-md-3">
-                    <img src="..." className="img-fluid rounded-start" alt="..."/>
+                    <img
+                        src={rigoImageUrl}
+                        className="img-fluid rounded-circle"
+                        alt="Rigo baby"
+                        style={{
+                            width: "120px",
+                            height: "120px",
+                            objectFit: "contain",
+                            border: "2px solid #dee2e6",
+                            backgroundColor: "#fff"
+                        }}
+                    />
                 </div>
                 <div className="col-md-6">
                     <div className="card-body">
@@ -15,7 +46,7 @@ export const CardContact = ({contacto}) => {
                 </div>
                 <div className="col-md-3">
                     <button>Editar</button>
-                    <button>Borrar</button>
+                    <button onClick={() => deletecontact(contacto.id)}>Borrar</button>
                 </div>                
             </div>
         </div>
