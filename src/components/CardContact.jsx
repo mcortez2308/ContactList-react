@@ -1,5 +1,6 @@
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
 import rigoImageUrl from "../assets/img/rigo-baby.jpg";
+import { Link } from "react-router-dom";
 
 export const CardContact = ({contacto}) => {
 
@@ -18,6 +19,10 @@ export const CardContact = ({contacto}) => {
             console.error("Error deleting contact:", error);
         }
     }
+
+    function editcontact(contacto) {        
+        dispatch({ type: "EDIT_CONTACT", payload: contacto });        
+    }   
 
     return (        
         <div className="card mb-3" style={{maxWidth: "540px"}}>
@@ -45,7 +50,9 @@ export const CardContact = ({contacto}) => {
                     </div>
                 </div>
                 <div className="col-md-3">
-                    <button>Editar</button>
+                    <Link to={`/AddContact/${contacto.id}`}>
+						<button>Editar</button>
+					</Link>                    
                     <button onClick={() => deletecontact(contacto.id)}>Borrar</button>
                 </div>                
             </div>

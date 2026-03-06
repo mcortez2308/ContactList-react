@@ -55,6 +55,13 @@ export default function storeReducer(store, action = {}) {
         listacontactos: store.listacontactos.filter(contact => contact.id !== action.payload)
       }
 
+    case 'EDIT_CONTACT':
+      
+      return{
+        ...store,
+        ocontacto: action.payload        
+      }     
+
     default:
       throw Error('Unknown action.');
   }    

@@ -5,14 +5,7 @@ export const Navbar = () => {
 	return (
 		<nav className="navbar navbar-light bg-light">
 			<div className="container">
-				<Link to="/">
-					<span className="navbar-brand mb-0 h1">Inicio</span>
-				</Link>
-				<div className="ml-auto">
-					<Link to="/AddContact">
-						<button className="btn btn-primary">Add Contact</button>
-					</Link>
-				</div>				
+		
 			</div>
 		</nav>
 	);

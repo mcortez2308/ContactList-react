@@ -24,7 +24,8 @@ export const router = createBrowserRouter(
         {/* Nested Routes: Defines sub-routes within the BaseHome component. */}
         <Route path= "/" element={<Home />} />
         <Route path= "/Home" element={<Home />} />
-        <Route path="/Addcontact" element={<AddContact/>}></Route>
+        <Route path="/Addcontact" element={<AddContact/>}/>
+        <Route path="/AddContact/:id" element={<AddContact/>}/>
 
       </Route>
     )
