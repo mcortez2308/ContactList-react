@@ -26,22 +26,26 @@ export const Home = () => {
 	}, [])
 
 	return (
-		<div className="text-center mt-5">
-			<div className="ml-auto">
-				<Link to="/AddContact">
-					<button className="btn btn-primary">Add Contact</button>
-				</Link>
-			</div>
-			<ul>
-				{
-					store.listacontactos.map((contact, index) => (
-						<li key={index}>
-							<CardContact contacto={contact} />
-						</li>
+		<div className="row justify-content-center">
+			<div className="col-8 mt-5 justify-content-center">
 
-					))
-				}
-			</ul>
+				<div className="d-flex justify-content-end mb-5">
+					<Link className="btn btn-primary" to="/AddContact">
+						Add Contact
+					</Link>
+				</div>
+
+				<ul className="list-unstyled">
+					{
+						store.listacontactos.map((contact, index) => (
+							<li key={index}>
+								<CardContact contacto={contact} />
+							</li>
+
+						))
+					}
+				</ul>
+			</div>
 		</div>
 	);
 }; 

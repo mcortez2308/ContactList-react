@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
-import { useParams } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
+
+
 
 export const AddContact = () => {
     const [contacto, setContacto] = useState({
@@ -13,8 +14,9 @@ export const AddContact = () => {
 
     const { store, dispatch } = useGlobalReducer();
     const { id } = useParams();
+    const navigate = useNavigate();
 
-    async function addcontactfunction(id) {
+    async function addContactFunction(id) {
 
         let routefecth = "";
         let methodaction = "";
@@ -38,13 +40,17 @@ export const AddContact = () => {
 
             const data = await response.json();
             if (response.ok) {
-                alert("Contact saved successfully!");
-                setContacto({
-                    name: "",
-                    email: "",
-                    phone: "",
-                    address: ""
-                });
+                if (methodaction === "POST") {
+                    alert("Contact saved successfully!");
+                    setContacto({
+                        name: "",
+                        email: "",
+                        phone: "",
+                        address: ""
+                    });
+                } else {
+                    navigate("/");
+                }
             }
         } catch (error) {
             console.error("Error adding contact:", error);
@@ -88,14 +94,12 @@ export const AddContact = () => {
                     onChange={(e) => setContacto({ ...contacto, address: e.target.value })}
                 />
                 <button className="btn btn-primary form-control"
-                    onClick={() => { addcontactfunction(contacto.id) }}>
+                    onClick={() => { addContactFunction(contacto.id) }}>
                     Save Info
                 </button>
-            </div>
-            <div>				
                 <Link to="/">
                     <span className="navbar-brand mb-0 h1">Inicio</span>
-                </Link>		
+                </Link>
             </div>
         </div>
     )
